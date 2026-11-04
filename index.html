@@ -42,6 +42,7 @@ video { width:100%; height:100%; display:block; background:#000; }
 .tick { position:absolute; top:9px; width:2px; height:16px; background:#4a4c52; }
 .tick:hover::after { content:attr(data-label); position:absolute; bottom:22px; left:50%; transform:translateX(-50%); white-space:nowrap;
        background:var(--panel); border:1px solid var(--line); padding:5px 9px; font-size:11px; letter-spacing:.08em; border-radius:3px; }
+video::-webkit-media-controls-mute-button, video::-webkit-media-controls-volume-slider, video::-webkit-media-controls-volume-control-container { display:none !important; }
 .controls { display:flex; gap:10px; align-items:center; margin-top:6px; font-size:12px; color:var(--muted); letter-spacing:.08em; flex-wrap:wrap; }
 .controls button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:3px; padding:9px 14px;
        font:500 11px Montserrat, sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; }
@@ -161,7 +162,7 @@ body.pho #photos { display:block; }
 <main>
   <section class="stage">
     <div class="frame">
-      <video id="v" preload="metadata" playsinline controls></video>
+      <video id="v" preload="metadata" playsinline controls muted></video>
       <div class="now" id="now"></div>
       <button class="look" id="look"></button>
     </div>
@@ -194,6 +195,8 @@ const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + '
 let T = null, buttons = [], last = -1, hideT, viewer = null, resume = false;
 const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>';
 const look = $('look'), pano = $('pano'), pv = $('pv'), gallery = $('gallery');
+v.muted = true;                          // the tour videos never play their camera sound, only the background music
+v.addEventListener('volumechange', () => { if (!v.muted) v.muted = true; });
 const inGallery = () => document.body.classList.contains('gal') || document.body.classList.contains('pho');
 
 // ---- background music: Web Audio loop (the file carries 1 s of pre/post-roll so the loop point is seamless in every browser) ----
@@ -202,7 +205,7 @@ const mbtn = $('music');
 let actx = null, gain = null, msrc = null, mel = null, mbuf = null, playing = false, mtimer;
 const store = (k, val) => { try { if (val === undefined) return localStorage.getItem(k); localStorage.setItem(k, val); } catch (e) { return null; } };
 let wantMusic = store('mc-music') !== 'off';
-function setMusicUI() { mbtn.classList.toggle('on', playing); mbtn.setAttribute('aria-pressed', playing); mbtn.title = playing ? 'Turn music off' : 'Turn music on'; v.muted = playing; }
+function setMusicUI() { mbtn.classList.toggle('on', playing); mbtn.setAttribute('aria-pressed', playing); mbtn.title = playing ? 'Turn music off' : 'Turn music on'; }
 function fadeTo(target, secs) {
   if (gain) { const t = actx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(target, t + secs); return; }
   if (!mel) return;
