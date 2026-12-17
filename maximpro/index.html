@@ -8,164 +8,173 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-normal-latin.woff2" crossorigin>
 <style>
-@font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/archivo-normal-latin.woff2) format('woff2')}
 :root{color-scheme:dark;--bg:#0a0a0a;--panel:#171717;--line:rgba(255,255,255,.14);--ink:#f3f1ec;--mute:#8b8985;--acc:#e8c547;--accink:#1a1609}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:110px}
 img{max-width:100%;display:block}
-button,select{font:inherit;color:inherit}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1440px;margin:0 auto}
-header.hero{position:relative;min-height:min(52vh,520px);display:flex;align-items:flex-end;background:#000 url("v/001.jpg") center 40%/cover}
-header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.35) 45%,rgba(10,10,10,.98) 100%)}
-.hero .wrap{position:relative;width:100%}
-.brand{margin:0 0 18px}.brand img{width:clamp(110px,14vw,150px);height:auto}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700}
-.lede{max-width:62ch;margin:0;color:#e2ded6;font-size:17px}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px;max-width:900px}
-.how div{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;font-size:15px}
-.how b{color:var(--acc);margin-right:6px}
-.bar{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-.bar select,.chip{height:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px}
-.chip{cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.count{margin-left:auto;font-weight:700;white-space:nowrap}
-.go{height:44px;border-radius:22px;border:0;background:var(--acc);color:var(--accink);font-weight:700;padding:0 20px;cursor:pointer}
-.go:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-h2{font-size:22px;line-height:1.2;margin:34px 0 4px;font-weight:700}
-h2 span{color:var(--mute);font-weight:500}
-.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:12px}
-@media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
-.ev{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.card{position:relative;background:var(--panel);border-radius:10px;overflow:hidden;border:3px solid transparent;transition:border-color .15s}
+button{font:inherit;color:inherit}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+header{position:relative;min-height:min(46vh,440px);display:flex;align-items:flex-end;background:#000 url("v/001.jpg") center 40%/cover;padding-block:40px 30px}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.45) 45%,rgba(10,10,10,.98))}
+header .wrap{position:relative;width:100%}
+.brand img{width:clamp(110px,14vw,150px);margin-bottom:16px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none;font-size:19px}
+.steps b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--accink);margin-right:8px;font-size:16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line);padding-block:10px}
+nav .wrap{display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:22px;padding:9px 18px;font-size:16px}
+nav a:hover{border-color:var(--ink)}
+section{scroll-margin-top:70px}
+h2{font-size:26px;margin:38px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,170px),1fr));gap:12px}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+.ev{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{position:relative;border-radius:12px;overflow:hidden;border:4px solid transparent;background:var(--panel)}
 .card.on{border-color:var(--acc)}
-.card .ph{display:block;width:100%;padding:0;border:0;background:#0b0b0b;cursor:zoom-in;aspect-ratio:4/5}
-.ev .card .ph{aspect-ratio:3/2}
-.card img{width:100%;height:100%;object-fit:cover}
-.num{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.72);color:#fff;font-weight:700;font-size:15px;padding:3px 9px;border-radius:14px;pointer-events:none}
-.tick{position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center}
-.tick svg{width:22px;height:22px;opacity:0}
-.on .tick{background:var(--acc);border-color:var(--acc)}
-.on .tick svg{opacity:1}
-.cap{padding:7px 10px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
-.empty{color:var(--mute);padding:30px 0}
-#out{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,28px);margin-top:40px}
-#out h2{margin-top:0}
-textarea{width:100%;min-height:180px;background:#0f0f0f;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.ghost{height:44px;border-radius:22px;border:1px solid var(--line);background:transparent;padding:0 18px;cursor:pointer}
-.note{color:var(--acc);font-weight:700}
-footer{color:var(--mute);font-size:14px;text-align:center}
-dialog{border:0;padding:0;background:#000;color:#fff;width:100vw;height:100vh;max-width:none;max-height:none}
-dialog::backdrop{background:#000}
-.lb{height:100%;display:grid;grid-template-rows:auto 1fr auto}
-.lb .top,.lb .bot{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
-.lb .top{justify-content:space-between}
-.lb .stage{position:relative;display:grid;place-items:center;overflow:hidden;padding:0 8px}
-.lb .stage img{max-height:100%;max-width:100%;object-fit:contain}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
-.prev{left:10px}.next{right:10px}
-.lb .bot{justify-content:center}
-.lbpick{height:48px;border-radius:24px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;padding:0 26px;cursor:pointer;font-size:16px}
-.lbpick[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){.count{margin-left:0;width:100%}.bar select{flex:1 1 40%}}
+.pick{display:block;width:100%;padding:0;border:0;background:#0b0b0b;cursor:pointer;aspect-ratio:4/5}
+.ev .pick{aspect-ratio:3/2}
+.pick img{width:100%;height:100%;object-fit:cover}
+.num{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.75);font-weight:700;padding:3px 10px;border-radius:14px;pointer-events:none}
+.mark{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.4);display:grid;place-items:center;pointer-events:none}
+.mark svg{width:22px;height:22px;opacity:0}
+.on .mark{background:var(--acc);border-color:var(--acc)}.on .mark svg{opacity:1}
+.zoom{position:absolute;right:8px;bottom:8px;height:36px;padding:0 12px;border-radius:18px;border:0;background:rgba(0,0,0,.7);font-size:14px;cursor:zoom-in}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(18,18,18,.97);border-top:1px solid var(--line);padding-block:14px calc(14px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.count{font-weight:700;font-size:18px;flex:1}
+.send{height:52px;border-radius:26px;border:0;background:var(--acc);color:var(--accink);font-weight:700;font-size:18px;padding:0 28px;cursor:pointer}
+.send:disabled{opacity:.4;cursor:default}
+.clear{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:15px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+dialog{border:0;border-radius:16px;background:var(--panel);color:var(--ink);padding:26px;max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h3{margin:0 0 10px;font-size:22px}
+dialog p{margin:0 0 14px}
+.alt{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.alt a,.alt button{height:46px;display:inline-grid;place-items:center;border-radius:23px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;padding:0 18px;cursor:pointer;font-size:16px}
+.done{height:46px;border-radius:23px;border:0;background:var(--ink);color:var(--bg);font-weight:700;padding:0 22px;cursor:pointer}
+.ok{color:var(--acc);font-weight:700;min-height:1.5em}
+#lb{padding:0;max-width:none;width:100vw;height:100vh;max-height:none;border-radius:0;background:#000}
+.lbw{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.lbt,.lbb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.lbb{justify-content:center}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden}
+.stage img{max-width:100%;max-height:100%;object-fit:contain}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:66px;border:0;border-radius:10px;background:rgba(255,255,255,.14);font-size:28px;cursor:pointer}
+.pv{left:10px}.nx{right:10px}
+.lbp{height:52px;border-radius:26px;border:2px solid #fff;background:none;font-weight:700;padding:0 30px;cursor:pointer;font-size:17px}
+.lbp[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.x{height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:none;cursor:pointer}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:40px 0}
 </style>
 </head>
 <body>
-<header class="hero band"><div class="wrap">
-<p class="brand"><img src="assets/logo.png" alt="TK Productions" width="360" height="120"></p>
+<header class="pad"><div class="wrap">
+<div class="brand"><img src="assets/logo.png" alt="TK Productions"></div>
 <h1>Maximpro photo selection</h1>
-<p class="lede">All 191 photos from the Maximpro shoot are here, each with its own number: the event group photos and the headshots of Simar, Devina and Milton on black, brown and maroon backdrops.</p>
-<div class="how">
-<div><b>1</b>Tick every photo you'd like. Tap a photo to see it large.</div>
-<div><b>2</b>Use the filters to narrow it down by person, backdrop or crop.</div>
-<div><b>3</b>Press <strong>Copy my picks</strong> and paste the list into a reply to Tejas.</div>
-</div>
+<ol class="steps"><li><b>1</b>Tap the photos you like</li><li><b>2</b>Press Send my picks</li></ol>
 </div></header>
-
-<div class="bar"><div class="wrap">
-<select id="fp" aria-label="Person"><option value="">Everyone</option><option>Event</option><option>Simar</option><option>Devina</option><option>Milton</option></select>
-<select id="fb" aria-label="Backdrop"><option value="">All backdrops</option><option>Black</option><option>Brown</option><option>Maroon</option></select>
-<select id="fc" aria-label="Crop"><option value="">All crops</option><option value="Standard">Standard framing</option><option value="Chest-up">Chest-up crop</option></select>
-<button class="chip" id="fo" aria-pressed="false">My picks only</button>
-<span class="count" id="cnt">0 picked</span>
-<button class="go" id="go1" disabled>Copy my picks</button>
+<nav class="pad"><div class="wrap">
+<a href="#Event">Event photos</a><a href="#Simar">Simar</a><a href="#Devina">Devina</a><a href="#Milton">Milton</a>
+</div></nav>
+<main class="pad"><div class="wrap" id="sections"></div></main>
+<footer class="pad">TK Productions</footer>
+<div class="bar pad"><div class="wrap">
+<span class="count" id="count">Tap photos to pick them</span>
+<button class="clear" id="clear" hidden>Clear</button>
+<button class="send" id="send" disabled>Send my picks</button>
 </div></div>
 
-<main class="band" style="padding-top:8px"><div class="wrap">
-<div id="list"></div>
-<section id="out">
-<h2>Your picks</h2>
-<p class="sub" id="outsub">Nothing ticked yet. Your list will appear here as you pick.</p>
-<textarea id="txt" readonly aria-label="Your list of picks"></textarea>
-<div class="row"><button class="go" id="go2" disabled>Copy my picks</button><button class="ghost" id="clr">Clear all ticks</button><span class="note" id="msg" role="status"></span></div>
-<p class="sub" style="margin-top:14px">Paste the list into a reply to Tejas's email. Ticks stay only on this device, so sending the list is how your choices reach us.</p>
-</section>
-</div></main>
-<footer class="band">TK Productions · Photo selection for Maximpro Construction</footer>
+<dialog id="sd">
+<h3>Send your picks to Tejas</h3>
+<p id="sdtxt"></p>
+<p>Your email should open with your picks filled in. Just press Send there.</p>
+<div class="alt">
+<a id="gm" target="_blank" rel="noopener">Email didn't open? Send with Gmail</a>
+<button id="cp">Copy my picks</button>
+</div>
+<p class="ok" id="ok" aria-live="polite"></p>
+<button class="done" id="close">Done</button>
+</dialog>
 
-<dialog id="dlg" aria-label="Photo viewer"><div class="lb">
-<div class="top"><strong id="lbt"></strong><button class="ghost" id="lbx" style="color:#fff;border-color:#555">Close</button></div>
-<div class="stage"><img id="lbi" alt=""><button class="nav prev" id="lbp" aria-label="Previous photo">‹</button><button class="nav next" id="lbn" aria-label="Next photo">›</button></div>
-<div class="bot"><button class="lbpick" id="lbk" aria-pressed="false">Pick this photo</button></div>
+<dialog id="lb"><div class="lbw">
+<div class="lbt"><strong id="lbn"></strong><button class="x" id="lbx">Close</button></div>
+<div class="stage"><button class="nv pv" id="pv" aria-label="Previous photo">&#8249;</button><img id="lbi" alt=""><button class="nv nx" id="nx" aria-label="Next photo">&#8250;</button></div>
+<div class="lbb"><button class="lbp" id="lbp" aria-pressed="false">Pick this photo</button></div>
 </div></dialog>
 
 <script>
-{
-const D=[[1,"Event","","","DSC06148"],[2,"Event","","","DSC06151"],[3,"Event","","","DSC06154"],[4,"Event","","","DSC06157"],[5,"Event","","","DSC06160"],[6,"Event","","","DSC06181"],[7,"Event","","","DSC06184"],[8,"Event","","","DSC06190"],[9,"Event","","","DSC06208"],[10,"Event","","","DSC06211"],[11,"Event","","","DSC06214"],[12,"Simar","Black","Standard","DSC06044"],[13,"Simar","Black","Standard","DSC06019"],[14,"Simar","Black","Standard","DSC06068"],[15,"Simar","Black","Standard","DSC06083"],[16,"Simar","Black","Standard","DSC06088"],[17,"Simar","Black","Standard","DSC06105"],[18,"Simar","Black","Standard","DSC06096"],[19,"Simar","Black","Standard","DSC06119"],[20,"Simar","Black","Standard","DSC06131"],[21,"Simar","Black","Standard","DSC06124"],[22,"Simar","Black","Chest-up","DSC06044"],[23,"Simar","Black","Chest-up","DSC06019"],[24,"Simar","Black","Chest-up","DSC06068"],[25,"Simar","Black","Chest-up","DSC06083"],[26,"Simar","Black","Chest-up","DSC06088"],[27,"Simar","Black","Chest-up","DSC06105"],[28,"Simar","Black","Chest-up","DSC06096"],[29,"Simar","Black","Chest-up","DSC06119"],[30,"Simar","Black","Chest-up","DSC06131"],[31,"Simar","Black","Chest-up","DSC06124"],[32,"Simar","Brown","Standard","DSC06044"],[33,"Simar","Brown","Standard","DSC06019"],[34,"Simar","Brown","Standard","DSC06068"],[35,"Simar","Brown","Standard","DSC06083"],[36,"Simar","Brown","Standard","DSC06088"],[37,"Simar","Brown","Standard","DSC06105"],[38,"Simar","Brown","Standard","DSC06096"],[39,"Simar","Brown","Standard","DSC06119"],[40,"Simar","Brown","Standard","DSC06131"],[41,"Simar","Brown","Standard","DSC06124"],[42,"Simar","Brown","Chest-up","DSC06044"],[43,"Simar","Brown","Chest-up","DSC06019"],[44,"Simar","Brown","Chest-up","DSC06068"],[45,"Simar","Brown","Chest-up","DSC06083"],[46,"Simar","Brown","Chest-up","DSC06088"],[47,"Simar","Brown","Chest-up","DSC06105"],[48,"Simar","Brown","Chest-up","DSC06096"],[49,"Simar","Brown","Chest-up","DSC06119"],[50,"Simar","Brown","Chest-up","DSC06131"],[51,"Simar","Brown","Chest-up","DSC06124"],[52,"Simar","Maroon","Standard","DSC06044"],[53,"Simar","Maroon","Standard","DSC06019"],[54,"Simar","Maroon","Standard","DSC06068"],[55,"Simar","Maroon","Standard","DSC06083"],[56,"Simar","Maroon","Standard","DSC06088"],[57,"Simar","Maroon","Standard","DSC06105"],[58,"Simar","Maroon","Standard","DSC06096"],[59,"Simar","Maroon","Standard","DSC06119"],[60,"Simar","Maroon","Standard","DSC06131"],[61,"Simar","Maroon","Standard","DSC06124"],[62,"Simar","Maroon","Chest-up","DSC06044"],[63,"Simar","Maroon","Chest-up","DSC06019"],[64,"Simar","Maroon","Chest-up","DSC06068"],[65,"Simar","Maroon","Chest-up","DSC06083"],[66,"Simar","Maroon","Chest-up","DSC06088"],[67,"Simar","Maroon","Chest-up","DSC06105"],[68,"Simar","Maroon","Chest-up","DSC06096"],[69,"Simar","Maroon","Chest-up","DSC06119"],[70,"Simar","Maroon","Chest-up","DSC06131"],[71,"Simar","Maroon","Chest-up","DSC06124"],[72,"Devina","Black","Standard","DSC06300"],[73,"Devina","Black","Standard","DSC06306"],[74,"Devina","Black","Standard","DSC06314"],[75,"Devina","Black","Standard","DSC06321"],[76,"Devina","Black","Standard","DSC06324"],[77,"Devina","Black","Standard","DSC06260"],[78,"Devina","Black","Standard","DSC06329"],[79,"Devina","Black","Standard","DSC06290"],[80,"Devina","Black","Standard","DSC06338"],[81,"Devina","Black","Standard","DSC06311"],[82,"Devina","Black","Chest-up","DSC06300"],[83,"Devina","Black","Chest-up","DSC06306"],[84,"Devina","Black","Chest-up","DSC06314"],[85,"Devina","Black","Chest-up","DSC06321"],[86,"Devina","Black","Chest-up","DSC06324"],[87,"Devina","Black","Chest-up","DSC06260"],[88,"Devina","Black","Chest-up","DSC06329"],[89,"Devina","Black","Chest-up","DSC06290"],[90,"Devina","Black","Chest-up","DSC06338"],[91,"Devina","Black","Chest-up","DSC06311"],[92,"Devina","Brown","Standard","DSC06300"],[93,"Devina","Brown","Standard","DSC06306"],[94,"Devina","Brown","Standard","DSC06314"],[95,"Devina","Brown","Standard","DSC06321"],[96,"Devina","Brown","Standard","DSC06324"],[97,"Devina","Brown","Standard","DSC06260"],[98,"Devina","Brown","Standard","DSC06329"],[99,"Devina","Brown","Standard","DSC06290"],[100,"Devina","Brown","Standard","DSC06338"],[101,"Devina","Brown","Standard","DSC06311"],[102,"Devina","Brown","Chest-up","DSC06300"],[103,"Devina","Brown","Chest-up","DSC06306"],[104,"Devina","Brown","Chest-up","DSC06314"],[105,"Devina","Brown","Chest-up","DSC06321"],[106,"Devina","Brown","Chest-up","DSC06324"],[107,"Devina","Brown","Chest-up","DSC06260"],[108,"Devina","Brown","Chest-up","DSC06329"],[109,"Devina","Brown","Chest-up","DSC06290"],[110,"Devina","Brown","Chest-up","DSC06338"],[111,"Devina","Brown","Chest-up","DSC06311"],[112,"Devina","Maroon","Standard","DSC06300"],[113,"Devina","Maroon","Standard","DSC06306"],[114,"Devina","Maroon","Standard","DSC06314"],[115,"Devina","Maroon","Standard","DSC06321"],[116,"Devina","Maroon","Standard","DSC06324"],[117,"Devina","Maroon","Standard","DSC06260"],[118,"Devina","Maroon","Standard","DSC06329"],[119,"Devina","Maroon","Standard","DSC06290"],[120,"Devina","Maroon","Standard","DSC06338"],[121,"Devina","Maroon","Standard","DSC06311"],[122,"Devina","Maroon","Chest-up","DSC06300"],[123,"Devina","Maroon","Chest-up","DSC06306"],[124,"Devina","Maroon","Chest-up","DSC06314"],[125,"Devina","Maroon","Chest-up","DSC06321"],[126,"Devina","Maroon","Chest-up","DSC06324"],[127,"Devina","Maroon","Chest-up","DSC06260"],[128,"Devina","Maroon","Chest-up","DSC06329"],[129,"Devina","Maroon","Chest-up","DSC06290"],[130,"Devina","Maroon","Chest-up","DSC06338"],[131,"Devina","Maroon","Chest-up","DSC06311"],[132,"Milton","Black","Standard","DSC05917"],[133,"Milton","Black","Standard","DSC05927"],[134,"Milton","Black","Standard","DSC05932"],[135,"Milton","Black","Standard","DSC05935"],[136,"Milton","Black","Standard","DSC05957"],[137,"Milton","Black","Standard","DSC05959"],[138,"Milton","Black","Standard","DSC05902"],[139,"Milton","Black","Standard","DSC05905"],[140,"Milton","Black","Standard","DSC05927 mirrored"],[141,"Milton","Black","Standard","DSC05917 mirrored"],[142,"Milton","Black","Chest-up","DSC05917"],[143,"Milton","Black","Chest-up","DSC05927"],[144,"Milton","Black","Chest-up","DSC05932"],[145,"Milton","Black","Chest-up","DSC05935"],[146,"Milton","Black","Chest-up","DSC05957"],[147,"Milton","Black","Chest-up","DSC05959"],[148,"Milton","Black","Chest-up","DSC05902"],[149,"Milton","Black","Chest-up","DSC05905"],[150,"Milton","Black","Chest-up","DSC05927 mirrored"],[151,"Milton","Black","Chest-up","DSC05917 mirrored"],[152,"Milton","Brown","Standard","DSC05917"],[153,"Milton","Brown","Standard","DSC05927"],[154,"Milton","Brown","Standard","DSC05932"],[155,"Milton","Brown","Standard","DSC05935"],[156,"Milton","Brown","Standard","DSC05957"],[157,"Milton","Brown","Standard","DSC05959"],[158,"Milton","Brown","Standard","DSC05902"],[159,"Milton","Brown","Standard","DSC05905"],[160,"Milton","Brown","Standard","DSC05927 mirrored"],[161,"Milton","Brown","Standard","DSC05917 mirrored"],[162,"Milton","Brown","Chest-up","DSC05917"],[163,"Milton","Brown","Chest-up","DSC05927"],[164,"Milton","Brown","Chest-up","DSC05932"],[165,"Milton","Brown","Chest-up","DSC05935"],[166,"Milton","Brown","Chest-up","DSC05957"],[167,"Milton","Brown","Chest-up","DSC05959"],[168,"Milton","Brown","Chest-up","DSC05902"],[169,"Milton","Brown","Chest-up","DSC05905"],[170,"Milton","Brown","Chest-up","DSC05927 mirrored"],[171,"Milton","Brown","Chest-up","DSC05917 mirrored"],[172,"Milton","Maroon","Standard","DSC05917"],[173,"Milton","Maroon","Standard","DSC05927"],[174,"Milton","Maroon","Standard","DSC05932"],[175,"Milton","Maroon","Standard","DSC05935"],[176,"Milton","Maroon","Standard","DSC05957"],[177,"Milton","Maroon","Standard","DSC05959"],[178,"Milton","Maroon","Standard","DSC05902"],[179,"Milton","Maroon","Standard","DSC05905"],[180,"Milton","Maroon","Standard","DSC05927 mirrored"],[181,"Milton","Maroon","Standard","DSC05917 mirrored"],[182,"Milton","Maroon","Chest-up","DSC05917"],[183,"Milton","Maroon","Chest-up","DSC05927"],[184,"Milton","Maroon","Chest-up","DSC05932"],[185,"Milton","Maroon","Chest-up","DSC05935"],[186,"Milton","Maroon","Chest-up","DSC05957"],[187,"Milton","Maroon","Chest-up","DSC05959"],[188,"Milton","Maroon","Chest-up","DSC05902"],[189,"Milton","Maroon","Chest-up","DSC05905"],[190,"Milton","Maroon","Chest-up","DSC05927 mirrored"],[191,"Milton","Maroon","Chest-up","DSC05917 mirrored"]];
-const P=D.map(r=>({n:r[0],who:r[1],bd:r[2],cr:r[3],dsc:r[4]}));
-const by=Object.fromEntries(P.map(p=>[p.n,p]));
-const pad=n=>String(n).padStart(3,'0');
+const TO="tejasmkh@gmail.com";
+const D=[{"n":1,"p":"Event","b":""},{"n":2,"p":"Event","b":""},{"n":3,"p":"Event","b":""},{"n":4,"p":"Event","b":""},{"n":5,"p":"Event","b":""},{"n":6,"p":"Event","b":""},{"n":7,"p":"Event","b":""},{"n":8,"p":"Event","b":""},{"n":9,"p":"Event","b":""},{"n":10,"p":"Event","b":""},{"n":11,"p":"Event","b":""},{"n":12,"p":"Simar","b":"Black"},{"n":13,"p":"Simar","b":"Black"},{"n":14,"p":"Simar","b":"Black"},{"n":15,"p":"Simar","b":"Black"},{"n":16,"p":"Simar","b":"Black"},{"n":17,"p":"Simar","b":"Black"},{"n":18,"p":"Simar","b":"Black"},{"n":19,"p":"Simar","b":"Black"},{"n":20,"p":"Simar","b":"Black"},{"n":21,"p":"Simar","b":"Black"},{"n":22,"p":"Simar","b":"Brown"},{"n":23,"p":"Simar","b":"Brown"},{"n":24,"p":"Simar","b":"Brown"},{"n":25,"p":"Simar","b":"Brown"},{"n":26,"p":"Simar","b":"Brown"},{"n":27,"p":"Simar","b":"Brown"},{"n":28,"p":"Simar","b":"Brown"},{"n":29,"p":"Simar","b":"Brown"},{"n":30,"p":"Simar","b":"Brown"},{"n":31,"p":"Simar","b":"Brown"},{"n":32,"p":"Simar","b":"Maroon"},{"n":33,"p":"Simar","b":"Maroon"},{"n":34,"p":"Simar","b":"Maroon"},{"n":35,"p":"Simar","b":"Maroon"},{"n":36,"p":"Simar","b":"Maroon"},{"n":37,"p":"Simar","b":"Maroon"},{"n":38,"p":"Simar","b":"Maroon"},{"n":39,"p":"Simar","b":"Maroon"},{"n":40,"p":"Simar","b":"Maroon"},{"n":41,"p":"Simar","b":"Maroon"},{"n":42,"p":"Devina","b":"Black"},{"n":43,"p":"Devina","b":"Black"},{"n":44,"p":"Devina","b":"Black"},{"n":45,"p":"Devina","b":"Black"},{"n":46,"p":"Devina","b":"Black"},{"n":47,"p":"Devina","b":"Black"},{"n":48,"p":"Devina","b":"Black"},{"n":49,"p":"Devina","b":"Black"},{"n":50,"p":"Devina","b":"Black"},{"n":51,"p":"Devina","b":"Black"},{"n":52,"p":"Devina","b":"Brown"},{"n":53,"p":"Devina","b":"Brown"},{"n":54,"p":"Devina","b":"Brown"},{"n":55,"p":"Devina","b":"Brown"},{"n":56,"p":"Devina","b":"Brown"},{"n":57,"p":"Devina","b":"Brown"},{"n":58,"p":"Devina","b":"Brown"},{"n":59,"p":"Devina","b":"Brown"},{"n":60,"p":"Devina","b":"Brown"},{"n":61,"p":"Devina","b":"Brown"},{"n":62,"p":"Devina","b":"Maroon"},{"n":63,"p":"Devina","b":"Maroon"},{"n":64,"p":"Devina","b":"Maroon"},{"n":65,"p":"Devina","b":"Maroon"},{"n":66,"p":"Devina","b":"Maroon"},{"n":67,"p":"Devina","b":"Maroon"},{"n":68,"p":"Devina","b":"Maroon"},{"n":69,"p":"Devina","b":"Maroon"},{"n":70,"p":"Devina","b":"Maroon"},{"n":71,"p":"Devina","b":"Maroon"},{"n":72,"p":"Milton","b":"Black"},{"n":73,"p":"Milton","b":"Black"},{"n":74,"p":"Milton","b":"Black"},{"n":75,"p":"Milton","b":"Black"},{"n":76,"p":"Milton","b":"Black"},{"n":77,"p":"Milton","b":"Black"},{"n":78,"p":"Milton","b":"Black"},{"n":79,"p":"Milton","b":"Black"},{"n":80,"p":"Milton","b":"Black"},{"n":81,"p":"Milton","b":"Black"},{"n":82,"p":"Milton","b":"Brown"},{"n":83,"p":"Milton","b":"Brown"},{"n":84,"p":"Milton","b":"Brown"},{"n":85,"p":"Milton","b":"Brown"},{"n":86,"p":"Milton","b":"Brown"},{"n":87,"p":"Milton","b":"Brown"},{"n":88,"p":"Milton","b":"Brown"},{"n":89,"p":"Milton","b":"Brown"},{"n":90,"p":"Milton","b":"Brown"},{"n":91,"p":"Milton","b":"Brown"},{"n":92,"p":"Milton","b":"Maroon"},{"n":93,"p":"Milton","b":"Maroon"},{"n":94,"p":"Milton","b":"Maroon"},{"n":95,"p":"Milton","b":"Maroon"},{"n":96,"p":"Milton","b":"Maroon"},{"n":97,"p":"Milton","b":"Maroon"},{"n":98,"p":"Milton","b":"Maroon"},{"n":99,"p":"Milton","b":"Maroon"},{"n":100,"p":"Milton","b":"Maroon"},{"n":101,"p":"Milton","b":"Maroon"}];
 const el=id=>document.getElementById(id);
-const picks=new Set();
-try{(JSON.parse(localStorage.getItem('mxp-picks')||'[]')).forEach(n=>by[n]&&picks.add(n))}catch(e){}
-const save=()=>{try{localStorage.setItem('mxp-picks',JSON.stringify([...picks]))}catch(e){}};
-const crop=p=>p.cr==='Standard'?'standard framing':'chest-up crop';
-const label=p=>p.who==='Event'?'Event photo':p.who+', '+p.bd.toLowerCase()+' backdrop, '+crop(p);
-const check='<svg viewBox="0 0 24 24" fill="none" stroke="#1a1609" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-let shown=[],cur=0;
-function groups(){
-  const fp=el('fp').value,fb=el('fb').value,fc=el('fc').value,fo=el('fo').getAttribute('aria-pressed')==='true';
-  shown=P.filter(p=>(!fp||p.who===fp)&&(p.who==='Event'?(!fb&&!fc):((!fb||p.bd===fb)&&(!fc||p.cr===fc)))&&(!fo||picks.has(p.n)));
-  const g=[];for(const p of shown){const k=p.who==='Event'?'Event':p.who+'|'+p.bd+'|'+p.cr;let last=g[g.length-1];if(!last||last.k!==k){last={k,p,items:[]};g.push(last)}last.items.push(p)}
-  return g;
+const KEY="mxp-picks-v2";
+let picks=new Set();
+try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(n=>picks.add(n))}catch(e){}
+const pad=n=>String(n).padStart(3,"0");
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#1a1609" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const groups=["Event","Simar","Devina","Milton"];
+const box=el("sections");
+groups.forEach(g=>{
+  const items=D.filter(x=>x.p===g);
+  const s=document.createElement("section");s.id=g;
+  s.innerHTML='<h2>'+(g==="Event"?"Event photos":g)+'</h2>';
+  const grid=document.createElement("div");grid.className="grid"+(g==="Event"?" ev":"");
+  items.forEach(x=>{
+    const c=document.createElement("div");c.className="card";c.dataset.n=x.n;
+    const label=g==="Event"?"event photo":g+", "+x.b.toLowerCase()+" backdrop";
+    c.innerHTML='<button class="pick" aria-pressed="false" aria-label="Pick photo '+x.n+', '+label+'"><img loading="lazy" src="t/'+pad(x.n)+'.jpg" alt=""></button><span class="num">'+x.n+'</span><span class="mark">'+tick+'</span><button class="zoom" aria-label="View photo '+x.n+' large">View large</button>';
+    c.querySelector(".pick").onclick=()=>toggle(x.n);
+    c.querySelector(".zoom").onclick=()=>openLb(D.indexOf(x));
+    grid.appendChild(c);
+  });
+  s.appendChild(grid);box.appendChild(s);
+});
+function toggle(n){picks.has(n)?picks.delete(n):picks.add(n);save();paint()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...picks]))}catch(e){}}
+function paint(){
+  document.querySelectorAll(".card").forEach(c=>{const on=picks.has(+c.dataset.n);c.classList.toggle("on",on);c.querySelector(".pick").setAttribute("aria-pressed",on)});
+  const k=picks.size;
+  el("count").textContent=k?k+(k===1?" photo picked":" photos picked"):"Tap photos to pick them";
+  el("send").disabled=!k;el("clear").hidden=!k;
+  if(el("lb").open)lbPaint();
 }
-function card(p){const on=picks.has(p.n);return '<div class="card'+(on?' on':'')+'" data-n="'+p.n+'"><button class="ph" data-open="'+p.n+'" aria-label="View photo '+p.n+' large"><img loading="lazy" src="t/'+pad(p.n)+'.jpg" alt="Photo '+p.n+': '+label(p)+'"></button><span class="num">'+p.n+'</span><button class="tick" data-tick="'+p.n+'" aria-pressed="'+on+'" aria-label="Pick photo '+p.n+'">'+check+'</button><div class="cap"><span>#'+p.n+'</span><span>'+p.dsc+'</span></div></div>'}
-function render(){
-  const g=groups();
-  el('list').innerHTML=g.length?g.map(x=>{const p=x.p,a=x.items[0].n,b=x.items[x.items.length-1].n;const t=p.who==='Event'?'Event photos':p.who+' <span>· '+p.bd+' backdrop · '+crop(p)+'</span>';return '<h2>'+t+'</h2><p class="sub">'+(a===b?'Photo '+a:'Photos '+a+' to '+b)+'</p><div class="grid'+(p.who==='Event'?' ev':'')+'">'+x.items.map(card).join('')+'</div>'}).join(''):'<p class="empty">No photos match these filters.</p>';
-  out();
+function listText(){
+  const sorted=[...picks].sort((a,b)=>a-b);
+  let t="Maximpro photo picks ("+sorted.length+")\n\n";
+  groups.forEach(g=>{const ns=sorted.filter(n=>D[n-1].p===g);if(ns.length)t+=(g==="Event"?"Event photos":g)+": "+ns.join(", ")+"\n"});
+  return t;
 }
-function out(){
-  const L=[...picks].sort((a,b)=>a-b).map(n=>by[n]);
-  el('cnt').textContent=L.length+' picked';
-  el('go1').disabled=el('go2').disabled=!L.length;
-  el('outsub').textContent=L.length?L.length+' photo'+(L.length>1?'s':'')+' picked. This is the list to send back:':'Nothing ticked yet. Your list will appear here as you pick.';
-  el('txt').value=L.length?'Maximpro photo picks ('+L.length+')\nNumbers: '+L.map(p=>p.n).join(', ')+'\n\n'+L.map(p=>'#'+p.n+'  '+label(p)+' ('+p.dsc+')').join('\n'):'';
+function send(){
+  const sub="Maximpro photo picks";
+  const body=listText();
+  el("sdtxt").textContent="You picked "+picks.size+(picks.size===1?" photo.":" photos.");
+  el("gm").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(TO)+"&su="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);
+  el("ok").textContent="";
+  el("sd").showModal();
+  location.href="mailto:"+TO+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);
 }
-function syncLb(){const p=by[cur];el('lbi').src='v/'+pad(cur)+'.jpg';el('lbi').alt='Photo '+cur+': '+label(p);el('lbt').textContent='#'+cur+' · '+label(p);const on=picks.has(cur);el('lbk').setAttribute('aria-pressed',on);el('lbk').textContent=on?'Picked ✓':'Pick this photo'}
-function toggle(n){if(picks.has(n))picks.delete(n);else picks.add(n);save();
-  const c=document.querySelector('.card[data-n="'+n+'"]');if(c){c.classList.toggle('on',picks.has(n));c.querySelector('.tick').setAttribute('aria-pressed',picks.has(n))}
-  if(el('dlg').open&&cur===n)syncLb();out()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tick]');if(t){toggle(+t.dataset.tick);return}const o=e.target.closest('[data-open]');if(o){cur=+o.dataset.open;syncLb();el('dlg').showModal()}});
-['fp','fb','fc'].forEach(id=>el(id).addEventListener('change',render));
-el('fo').onclick=()=>{const b=el('fo');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');render()};
-async function copy(){const v=el('txt').value;let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){el('txt').focus();el('txt').select();try{ok=document.execCommand('copy')}catch(e2){}}
-  el('msg').textContent=ok?'Copied. Paste it into your reply to Tejas.':'Select the list above and copy it.';el('out').scrollIntoView({behavior:'smooth',block:'center'})}
-el('go1').onclick=copy;el('go2').onclick=copy;
-el('clr').onclick=()=>{if(!picks.size)return;picks.clear();save();render();el('msg').textContent='All ticks cleared.'};
-function step(d){const arr=shown.length?shown:P;let i=arr.findIndex(p=>p.n===cur);if(i<0)i=0;i=(i+d+arr.length)%arr.length;cur=arr[i].n;syncLb()}
-el('lbp').onclick=()=>step(-1);el('lbn').onclick=()=>step(1);el('lbx').onclick=()=>el('dlg').close();el('lbk').onclick=()=>toggle(cur);
-el('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
-let sx=null;el('lbi').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});el('lbi').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
-render();
-}
+el("send").onclick=send;
+el("close").onclick=()=>el("sd").close();
+el("cp").onclick=async()=>{
+  const t=listText()+"\nPlease email this list to "+TO;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+  el("ok").textContent="Copied. Paste it into an email to "+TO+".";
+};
+el("clear").onclick=()=>{if(confirm("Clear all your picks?")){picks.clear();save();paint()}};
+let cur=0;
+function openLb(i){cur=i;lbPaint();el("lb").showModal()}
+function lbPaint(){const x=D[cur];el("lbi").src="v/"+pad(x.n)+".jpg";el("lbi").alt="Photo "+x.n;el("lbn").textContent="Photo "+x.n+" of "+D.length;const on=picks.has(x.n);el("lbp").setAttribute("aria-pressed",on);el("lbp").textContent=on?"Picked":"Pick this photo"}
+function step(d){cur=(cur+d+D.length)%D.length;lbPaint()}
+el("pv").onclick=()=>step(-1);el("nx").onclick=()=>step(1);
+el("lbx").onclick=()=>el("lb").close();
+el("lbp").onclick=()=>toggle(D[cur].n);
+document.addEventListener("keydown",e=>{if(!el("lb").open)return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let sx=null;el("lb").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+el("lb").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
+paint();
 </script>
 </body>
 </html>
