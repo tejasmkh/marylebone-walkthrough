@@ -76,6 +76,13 @@ dialog p{margin:0 0 14px}
 .lbp[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 .x{height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:none;cursor:pointer}
 footer{color:var(--mute);font-size:14px;text-align:center;padding:40px 0}
+
+.tabs{background:var(--bg);padding-block:18px 4px}
+.tabs .wrap{display:flex;gap:10px}
+.tab{flex:1;max-width:280px;height:54px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:18px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.tab span{font-weight:400;opacity:.8}
+.tabnote{color:var(--mute);margin:18px 0 0}
 </style>
 </head>
 <body>
@@ -84,9 +91,11 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:40px 0}
 <h1>Maximpro photo selection</h1>
 <ol class="steps"><li><b>1</b>Tap the photos you like</li><li><b>2</b>Press Send my picks</li></ol>
 </div></header>
-<nav class="pad"><div class="wrap">
-<a href="#Event">Event photos</a><a href="#Simar">Simar</a><a href="#Devina">Devina</a><a href="#Milton">Milton</a>
-</div></nav>
+<div class="tabs pad" id="tabsbar" hidden><div class="wrap" role="tablist">
+<button role="tab" class="tab" data-k="e" aria-selected="true">Edited photos <span id="ce"></span></button>
+<button role="tab" class="tab" data-k="r" aria-selected="false">Raw photos <span id="cr"></span></button>
+</div></div>
+<nav class="pad"><div class="wrap" id="navl"></div></nav>
 <main class="pad"><div class="wrap" id="sections"></div></main>
 <footer class="pad">TK Productions</footer>
 <div class="bar pad"><div class="wrap">
@@ -115,49 +124,78 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:40px 0}
 
 <script>
 const TO="tejasmkh@gmail.com";
-const D=[{"n":1,"p":"Event","b":""},{"n":2,"p":"Event","b":""},{"n":3,"p":"Event","b":""},{"n":4,"p":"Event","b":""},{"n":5,"p":"Event","b":""},{"n":6,"p":"Event","b":""},{"n":7,"p":"Event","b":""},{"n":8,"p":"Event","b":""},{"n":9,"p":"Event","b":""},{"n":10,"p":"Event","b":""},{"n":11,"p":"Event","b":""},{"n":12,"p":"Simar","b":"Black"},{"n":13,"p":"Simar","b":"Black"},{"n":14,"p":"Simar","b":"Black"},{"n":15,"p":"Simar","b":"Black"},{"n":16,"p":"Simar","b":"Black"},{"n":17,"p":"Simar","b":"Black"},{"n":18,"p":"Simar","b":"Black"},{"n":19,"p":"Simar","b":"Black"},{"n":20,"p":"Simar","b":"Black"},{"n":21,"p":"Simar","b":"Black"},{"n":22,"p":"Simar","b":"Brown"},{"n":23,"p":"Simar","b":"Brown"},{"n":24,"p":"Simar","b":"Brown"},{"n":25,"p":"Simar","b":"Brown"},{"n":26,"p":"Simar","b":"Brown"},{"n":27,"p":"Simar","b":"Brown"},{"n":28,"p":"Simar","b":"Brown"},{"n":29,"p":"Simar","b":"Brown"},{"n":30,"p":"Simar","b":"Brown"},{"n":31,"p":"Simar","b":"Brown"},{"n":32,"p":"Simar","b":"Maroon"},{"n":33,"p":"Simar","b":"Maroon"},{"n":34,"p":"Simar","b":"Maroon"},{"n":35,"p":"Simar","b":"Maroon"},{"n":36,"p":"Simar","b":"Maroon"},{"n":37,"p":"Simar","b":"Maroon"},{"n":38,"p":"Simar","b":"Maroon"},{"n":39,"p":"Simar","b":"Maroon"},{"n":40,"p":"Simar","b":"Maroon"},{"n":41,"p":"Simar","b":"Maroon"},{"n":42,"p":"Devina","b":"Black"},{"n":43,"p":"Devina","b":"Black"},{"n":44,"p":"Devina","b":"Black"},{"n":45,"p":"Devina","b":"Black"},{"n":46,"p":"Devina","b":"Black"},{"n":47,"p":"Devina","b":"Black"},{"n":48,"p":"Devina","b":"Black"},{"n":49,"p":"Devina","b":"Black"},{"n":50,"p":"Devina","b":"Black"},{"n":51,"p":"Devina","b":"Black"},{"n":52,"p":"Devina","b":"Brown"},{"n":53,"p":"Devina","b":"Brown"},{"n":54,"p":"Devina","b":"Brown"},{"n":55,"p":"Devina","b":"Brown"},{"n":56,"p":"Devina","b":"Brown"},{"n":57,"p":"Devina","b":"Brown"},{"n":58,"p":"Devina","b":"Brown"},{"n":59,"p":"Devina","b":"Brown"},{"n":60,"p":"Devina","b":"Brown"},{"n":61,"p":"Devina","b":"Brown"},{"n":62,"p":"Devina","b":"Maroon"},{"n":63,"p":"Devina","b":"Maroon"},{"n":64,"p":"Devina","b":"Maroon"},{"n":65,"p":"Devina","b":"Maroon"},{"n":66,"p":"Devina","b":"Maroon"},{"n":67,"p":"Devina","b":"Maroon"},{"n":68,"p":"Devina","b":"Maroon"},{"n":69,"p":"Devina","b":"Maroon"},{"n":70,"p":"Devina","b":"Maroon"},{"n":71,"p":"Devina","b":"Maroon"},{"n":72,"p":"Milton","b":"Black"},{"n":73,"p":"Milton","b":"Black"},{"n":74,"p":"Milton","b":"Black"},{"n":75,"p":"Milton","b":"Black"},{"n":76,"p":"Milton","b":"Black"},{"n":77,"p":"Milton","b":"Black"},{"n":78,"p":"Milton","b":"Black"},{"n":79,"p":"Milton","b":"Black"},{"n":80,"p":"Milton","b":"Black"},{"n":81,"p":"Milton","b":"Black"},{"n":82,"p":"Milton","b":"Brown"},{"n":83,"p":"Milton","b":"Brown"},{"n":84,"p":"Milton","b":"Brown"},{"n":85,"p":"Milton","b":"Brown"},{"n":86,"p":"Milton","b":"Brown"},{"n":87,"p":"Milton","b":"Brown"},{"n":88,"p":"Milton","b":"Brown"},{"n":89,"p":"Milton","b":"Brown"},{"n":90,"p":"Milton","b":"Brown"},{"n":91,"p":"Milton","b":"Brown"},{"n":92,"p":"Milton","b":"Maroon"},{"n":93,"p":"Milton","b":"Maroon"},{"n":94,"p":"Milton","b":"Maroon"},{"n":95,"p":"Milton","b":"Maroon"},{"n":96,"p":"Milton","b":"Maroon"},{"n":97,"p":"Milton","b":"Maroon"},{"n":98,"p":"Milton","b":"Maroon"},{"n":99,"p":"Milton","b":"Maroon"},{"n":100,"p":"Milton","b":"Maroon"},{"n":101,"p":"Milton","b":"Maroon"}];
+const D=[{"n":1,"p":"Event","b":"","k":"e"},{"n":2,"p":"Event","b":"","k":"e"},{"n":3,"p":"Event","b":"","k":"e"},{"n":4,"p":"Event","b":"","k":"e"},{"n":5,"p":"Event","b":"","k":"e"},{"n":6,"p":"Event","b":"","k":"e"},{"n":7,"p":"Event","b":"","k":"e"},{"n":8,"p":"Event","b":"","k":"e"},{"n":9,"p":"Event","b":"","k":"e"},{"n":10,"p":"Event","b":"","k":"e"},{"n":11,"p":"Event","b":"","k":"e"},{"n":12,"p":"Simar","b":"Black","k":"e"},{"n":13,"p":"Simar","b":"Black","k":"e"},{"n":14,"p":"Simar","b":"Black","k":"e"},{"n":15,"p":"Simar","b":"Black","k":"e"},{"n":16,"p":"Simar","b":"Black","k":"e"},{"n":17,"p":"Simar","b":"Black","k":"e"},{"n":18,"p":"Simar","b":"Black","k":"e"},{"n":19,"p":"Simar","b":"Black","k":"e"},{"n":20,"p":"Simar","b":"Black","k":"e"},{"n":21,"p":"Simar","b":"Black","k":"e"},{"n":22,"p":"Simar","b":"Brown","k":"e"},{"n":23,"p":"Simar","b":"Brown","k":"e"},{"n":24,"p":"Simar","b":"Brown","k":"e"},{"n":25,"p":"Simar","b":"Brown","k":"e"},{"n":26,"p":"Simar","b":"Brown","k":"e"},{"n":27,"p":"Simar","b":"Brown","k":"e"},{"n":28,"p":"Simar","b":"Brown","k":"e"},{"n":29,"p":"Simar","b":"Brown","k":"e"},{"n":30,"p":"Simar","b":"Brown","k":"e"},{"n":31,"p":"Simar","b":"Brown","k":"e"},{"n":32,"p":"Simar","b":"Maroon","k":"e"},{"n":33,"p":"Simar","b":"Maroon","k":"e"},{"n":34,"p":"Simar","b":"Maroon","k":"e"},{"n":35,"p":"Simar","b":"Maroon","k":"e"},{"n":36,"p":"Simar","b":"Maroon","k":"e"},{"n":37,"p":"Simar","b":"Maroon","k":"e"},{"n":38,"p":"Simar","b":"Maroon","k":"e"},{"n":39,"p":"Simar","b":"Maroon","k":"e"},{"n":40,"p":"Simar","b":"Maroon","k":"e"},{"n":41,"p":"Simar","b":"Maroon","k":"e"},{"n":42,"p":"Devina","b":"Black","k":"e"},{"n":43,"p":"Devina","b":"Black","k":"e"},{"n":44,"p":"Devina","b":"Black","k":"e"},{"n":45,"p":"Devina","b":"Black","k":"e"},{"n":46,"p":"Devina","b":"Black","k":"e"},{"n":47,"p":"Devina","b":"Black","k":"e"},{"n":48,"p":"Devina","b":"Black","k":"e"},{"n":49,"p":"Devina","b":"Black","k":"e"},{"n":50,"p":"Devina","b":"Black","k":"e"},{"n":51,"p":"Devina","b":"Black","k":"e"},{"n":52,"p":"Devina","b":"Brown","k":"e"},{"n":53,"p":"Devina","b":"Brown","k":"e"},{"n":54,"p":"Devina","b":"Brown","k":"e"},{"n":55,"p":"Devina","b":"Brown","k":"e"},{"n":56,"p":"Devina","b":"Brown","k":"e"},{"n":57,"p":"Devina","b":"Brown","k":"e"},{"n":58,"p":"Devina","b":"Brown","k":"e"},{"n":59,"p":"Devina","b":"Brown","k":"e"},{"n":60,"p":"Devina","b":"Brown","k":"e"},{"n":61,"p":"Devina","b":"Brown","k":"e"},{"n":62,"p":"Devina","b":"Maroon","k":"e"},{"n":63,"p":"Devina","b":"Maroon","k":"e"},{"n":64,"p":"Devina","b":"Maroon","k":"e"},{"n":65,"p":"Devina","b":"Maroon","k":"e"},{"n":66,"p":"Devina","b":"Maroon","k":"e"},{"n":67,"p":"Devina","b":"Maroon","k":"e"},{"n":68,"p":"Devina","b":"Maroon","k":"e"},{"n":69,"p":"Devina","b":"Maroon","k":"e"},{"n":70,"p":"Devina","b":"Maroon","k":"e"},{"n":71,"p":"Devina","b":"Maroon","k":"e"},{"n":72,"p":"Milton","b":"Black","k":"e"},{"n":73,"p":"Milton","b":"Black","k":"e"},{"n":74,"p":"Milton","b":"Black","k":"e"},{"n":75,"p":"Milton","b":"Black","k":"e"},{"n":76,"p":"Milton","b":"Black","k":"e"},{"n":77,"p":"Milton","b":"Black","k":"e"},{"n":78,"p":"Milton","b":"Black","k":"e"},{"n":79,"p":"Milton","b":"Black","k":"e"},{"n":80,"p":"Milton","b":"Black","k":"e"},{"n":81,"p":"Milton","b":"Black","k":"e"},{"n":82,"p":"Milton","b":"Brown","k":"e"},{"n":83,"p":"Milton","b":"Brown","k":"e"},{"n":84,"p":"Milton","b":"Brown","k":"e"},{"n":85,"p":"Milton","b":"Brown","k":"e"},{"n":86,"p":"Milton","b":"Brown","k":"e"},{"n":87,"p":"Milton","b":"Brown","k":"e"},{"n":88,"p":"Milton","b":"Brown","k":"e"},{"n":89,"p":"Milton","b":"Brown","k":"e"},{"n":90,"p":"Milton","b":"Brown","k":"e"},{"n":91,"p":"Milton","b":"Brown","k":"e"},{"n":92,"p":"Milton","b":"Maroon","k":"e"},{"n":93,"p":"Milton","b":"Maroon","k":"e"},{"n":94,"p":"Milton","b":"Maroon","k":"e"},{"n":95,"p":"Milton","b":"Maroon","k":"e"},{"n":96,"p":"Milton","b":"Maroon","k":"e"},{"n":97,"p":"Milton","b":"Maroon","k":"e"},{"n":98,"p":"Milton","b":"Maroon","k":"e"},{"n":99,"p":"Milton","b":"Maroon","k":"e"},{"n":100,"p":"Milton","b":"Maroon","k":"e"},{"n":101,"p":"Milton","b":"Maroon","k":"e"}];
 const el=id=>document.getElementById(id);
 const KEY="mxp-picks-v2";
 let picks=new Set();
 try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(n=>picks.add(n))}catch(e){}
+const byN={};D.forEach(x=>byN[x.n]=x);
 const pad=n=>String(n).padStart(3,"0");
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#1a1609" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const groups=["Event","Simar","Devina","Milton"];
+const TAB={e:"Edited",r:"Raw"};
+const hasRaw=D.some(x=>x.k==="r");
+let tab="e";
+const gname=(g,k)=>k==="e"&&g==="Event"?"Event photos":g;
+const gid=(g,k)=>k+"-"+g.replace(/[^A-Za-z0-9]+/g,"-");
+function groupsOf(k){const o=[];D.forEach(x=>{if(x.k===k&&!o.includes(x.p))o.push(x.p)});return o}
 const box=el("sections");
-groups.forEach(g=>{
-  const items=D.filter(x=>x.p===g);
-  const s=document.createElement("section");s.id=g;
-  s.innerHTML='<h2>'+(g==="Event"?"Event photos":g)+'</h2>';
-  const grid=document.createElement("div");grid.className="grid"+(g==="Event"?" ev":"");
-  items.forEach(x=>{
-    const c=document.createElement("div");c.className="card";c.dataset.n=x.n;
-    const label=g==="Event"?"event photo":g+", "+x.b.toLowerCase()+" backdrop";
-    c.innerHTML='<button class="pick" aria-pressed="false" aria-label="Pick photo '+x.n+', '+label+'"><img loading="lazy" src="t/'+pad(x.n)+'.jpg" alt=""></button><span class="num">'+x.n+'</span><span class="mark">'+tick+'</span><button class="zoom" aria-label="View photo '+x.n+' large">View large</button>';
-    c.querySelector(".pick").onclick=()=>toggle(x.n);
-    c.querySelector(".zoom").onclick=()=>openLb(D.indexOf(x));
-    grid.appendChild(c);
+function render(){
+  box.innerHTML="";el("navl").innerHTML="";
+  if(tab==="r"){const n=document.createElement("p");n.className="tabnote";n.textContent="These are straight from the camera, before any editing.";box.appendChild(n)}
+  groupsOf(tab).forEach(g=>{
+    const a=document.createElement("a");a.href="#"+gid(g,tab);a.textContent=gname(g,tab);el("navl").appendChild(a);
+    const items=D.filter(x=>x.k===tab&&x.p===g);
+    const s=document.createElement("section");s.id=gid(g,tab);
+    s.innerHTML='<h2>'+gname(g,tab)+'</h2>';
+    const wide=tab==="e"?g==="Event":/event/i.test(g);
+    const grid=document.createElement("div");grid.className="grid"+(wide?" ev":"");
+    items.forEach(x=>{
+      const c=document.createElement("div");c.className="card";c.dataset.n=x.n;
+      const label=x.k==="e"?(g==="Event"?"event photo":g+", "+(x.b||"").toLowerCase()+" backdrop"):"raw photo, "+g;
+      c.innerHTML='<button class="pick" aria-pressed="false" aria-label="Pick photo '+x.n+', '+label+'"><img loading="lazy" src="t/'+pad(x.n)+'.jpg" alt=""></button><span class="num">'+x.n+'</span><span class="mark">'+tick+'</span><button class="zoom" aria-label="View photo '+x.n+' large">View large</button>';
+      c.querySelector(".pick").onclick=()=>toggle(x.n);
+      c.querySelector(".zoom").onclick=()=>openLb(x.n);
+      grid.appendChild(c);
+    });
+    s.appendChild(grid);box.appendChild(s);
   });
-  s.appendChild(grid);box.appendChild(s);
-});
+  paint();
+}
+if(hasRaw){
+  el("tabsbar").hidden=false;
+  el("ce").textContent="("+D.filter(x=>x.k==="e").length+")";
+  el("cr").textContent="("+D.filter(x=>x.k==="r").length+")";
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+    tab=b.dataset.k;
+    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));
+    render();
+    el("tabsbar").scrollIntoView({block:"start"});
+  });
+}
 function toggle(n){picks.has(n)?picks.delete(n):picks.add(n);save();paint()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...picks]))}catch(e){}}
 function paint(){
   document.querySelectorAll(".card").forEach(c=>{const on=picks.has(+c.dataset.n);c.classList.toggle("on",on);c.querySelector(".pick").setAttribute("aria-pressed",on)});
-  const k=picks.size;
+  const k=[...picks].filter(n=>byN[n]).length;
   el("count").textContent=k?k+(k===1?" photo picked":" photos picked"):"Tap photos to pick them";
   el("send").disabled=!k;el("clear").hidden=!k;
   if(el("lb").open)lbPaint();
 }
 function listText(){
-  const sorted=[...picks].sort((a,b)=>a-b);
-  let t="Maximpro photo picks ("+sorted.length+")\n\n";
-  groups.forEach(g=>{const ns=sorted.filter(n=>D[n-1].p===g);if(ns.length)t+=(g==="Event"?"Event photos":g)+": "+ns.join(", ")+"\n"});
+  const sorted=[...picks].filter(n=>byN[n]).sort((a,b)=>a-b);
+  let t="Maximpro photo picks ("+sorted.length+")\n";
+  ["e","r"].forEach(k=>{
+    const ks=sorted.filter(n=>byN[n].k===k);if(!ks.length)return;
+    if(hasRaw)t+="\n"+TAB[k]+" photos\n";else t+="\n";
+    groupsOf(k).forEach(g=>{const ns=ks.filter(n=>byN[n].p===g);if(ns.length)t+=gname(g,k)+": "+ns.join(", ")+"\n"});
+  });
   return t;
 }
 function send(){
   const sub="Maximpro photo picks";
   const body=listText();
-  el("sdtxt").textContent="You picked "+picks.size+(picks.size===1?" photo.":" photos.");
+  const k=[...picks].filter(n=>byN[n]).length;
+  el("sdtxt").textContent="You picked "+k+(k===1?" photo.":" photos.");
   el("gm").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(TO)+"&su="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);
   el("ok").textContent="";
   el("sd").showModal();
@@ -171,17 +209,18 @@ el("cp").onclick=async()=>{
   el("ok").textContent="Copied. Paste it into an email to "+TO+".";
 };
 el("clear").onclick=()=>{if(confirm("Clear all your picks?")){picks.clear();save();paint()}};
-let cur=0;
-function openLb(i){cur=i;lbPaint();el("lb").showModal()}
-function lbPaint(){const x=D[cur];el("lbi").src="v/"+pad(x.n)+".jpg";el("lbi").alt="Photo "+x.n;el("lbn").textContent="Photo "+x.n+" of "+D.length;const on=picks.has(x.n);el("lbp").setAttribute("aria-pressed",on);el("lbp").textContent=on?"Picked":"Pick this photo"}
-function step(d){cur=(cur+d+D.length)%D.length;lbPaint()}
+let L=[],cur=0;
+function openLb(n){L=D.filter(x=>x.k===tab);cur=L.findIndex(x=>x.n===n);lbPaint();el("lb").showModal()}
+function lbPaint(){const x=L[cur];el("lbi").src="v/"+pad(x.n)+".jpg";el("lbi").alt="Photo "+x.n;el("lbn").textContent="Photo "+x.n+(hasRaw?" ("+TAB[x.k].toLowerCase()+")":"");const on=picks.has(x.n);el("lbp").setAttribute("aria-pressed",on);el("lbp").textContent=on?"Picked":"Pick this photo"}
+function step(d){cur=(cur+d+L.length)%L.length;lbPaint()}
 el("pv").onclick=()=>step(-1);el("nx").onclick=()=>step(1);
 el("lbx").onclick=()=>el("lb").close();
-el("lbp").onclick=()=>toggle(D[cur].n);
+el("lbp").onclick=()=>toggle(L[cur].n);
 document.addEventListener("keydown",e=>{if(!el("lb").open)return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 let sx=null;el("lb").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
 el("lb").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
-paint();
+render();
+
 </script>
 </body>
 </html>
